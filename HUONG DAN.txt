@@ -19,3 +19,7 @@ C. Cập nhật vị trí khi kho thay đổi
 - Cách 2 (cho mọi máy): thay file data.js mới trên GitHub (Add file > Upload files > kéo data.js mới > Commit).
 
 Lưu ý: repo Public nghĩa là ai có link cũng mở được app và xem danh sách mã – vị trí.
+
+D. Nếu đã đăng bản cũ lên GitHub
+- Vào repo > Add file > Upload files > kéo thả TOÀN BỘ file/thư mục của bản mới (ghi đè) > Commit changes.
+- Trên iPhone: mở app, đợi vài giây rồi tắt hẳn app (vuốt lên) và mở lại để nhận bản mới.
