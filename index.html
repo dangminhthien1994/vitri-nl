@@ -52,25 +52,25 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backgrou
 #hint{text-align:center;font-size:14px;opacity:.85;margin:8px 0 0}
 .row{display:flex;gap:10px;margin-top:8px}
 .btn{flex:1;min-height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:600;cursor:pointer}
-/* màn hình bắt đầu */
-#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:var(--y);color:var(--k);text-align:center;z-index:5}
-#start h2{margin:0;font-size:40px;line-height:1.05}
-#start p{margin:0;max-width:340px}
-#go{min-height:60px;padding:0 34px;border-radius:30px;border:0;background:var(--k);color:var(--y);font-size:20px;font-weight:700;cursor:pointer}
-#start .err{color:#b3261e;font-weight:600}
-/* bảng tìm & cài đặt */
-#sheet{position:fixed;inset:0;z-index:6;background:#f4f4f0;color:var(--k);display:none;flex-direction:column;padding:calc(var(--top) + 10px) 16px calc(var(--bot) + 16px)}
-#sheet.show{display:flex}
-#sheet header{display:flex;align-items:center;gap:10px}
-#sheet h3{flex:1;margin:0;font-size:24px}
-#sheet .ib{background:#e2e2da;color:var(--k)}
-#q{width:100%;min-height:50px;border-radius:12px;border:1.5px solid #cfcfc5;padding:0 14px;margin:12px 0 8px;text-transform:uppercase;background:#fff;color:var(--k)}
-#res{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
-.it{display:flex;justify-content:space-between;gap:10px;padding:12px 4px;border-bottom:1px solid #dcdcd2}
+/* màn chính: tìm bằng nhập tay */
+#home{position:fixed;inset:0;z-index:6;background:#f4f4f0;color:var(--k);display:none;flex-direction:column;padding:calc(var(--top) + 12px) 16px calc(var(--bot) + 14px)}
+#home.show{display:flex}
+#home header{display:flex;align-items:baseline;gap:10px}
+#home h3{flex:1;margin:0;font-size:30px;line-height:1.05}
+#q{width:100%;min-height:54px;border-radius:14px;border:2px solid #cfcfc5;padding:0 16px;margin:12px 0 6px;text-transform:uppercase;background:#fff;color:var(--k);font-size:18px;font-weight:600}
+#q:focus{outline:none;border-color:var(--k)}
+#res{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px solid #dcdcd2}
 .it .c{font-weight:600;overflow-wrap:anywhere}
-.it .p{font-size:22px;white-space:nowrap}
+.it .p{font-size:24px;white-space:nowrap}
+.it.top{background:var(--y);border-radius:14px;border:0;padding:14px 14px;margin:4px 0 6px;flex-direction:column;align-items:flex-start;gap:2px}
+.it.top .p{font-size:52px;line-height:1;white-space:normal}
 .small{font-size:13px;color:#5c5c55}
-#sheet .btn{background:var(--k);color:var(--y)}
+.msg{margin:6px 0 0;font-size:14px;color:#b3261e;font-weight:600}.msg:empty{display:none}
+#go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;margin-top:10px;border-radius:16px;border:0;background:var(--k);color:var(--y);font-size:19px;font-weight:700;cursor:pointer}
+#go svg{width:26px;height:26px}
+details{margin-top:8px}summary{min-height:40px;display:flex;align-items:center;font-size:14px;color:#5c5c55;cursor:pointer}
+#home .btn{background:#e2e2da;color:var(--k)}
 #xl{display:none}
 #toast{position:fixed;left:50%;top:calc(var(--top) + 70px);transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;z-index:9;display:none;max-width:90vw;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -89,23 +89,20 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backgrou
   <div id="panel">
     <div id="last"></div>
     <p id="hint">Hướng camera vào các nhãn — nhận nhiều mã cùng lúc</p>
-    <div class="row"><button class="btn" id="openSheet">Gõ tìm mã · Dữ liệu</button></div>
+    <div class="row"><button class="btn" id="openSheet">⌨︎ Nhập tay</button></div>
   </div>
 </div>
 
-<div id="start">
-  <h2 class="cond">Quét vị trí<br>nguyên liệu</h2>
-  <p>Hướng camera vào nhãn: app tự nhận mã vạch/QR hoặc mã in “RM…” và hiện vị trí kệ ngay cạnh mã.</p>
-  <button id="go">Mở camera</button>
-  <p class="small" id="startMsg"></p>
-</div>
-
-<div id="sheet">
-  <header><h3 class="cond">Tìm mã &amp; dữ liệu</h3><button class="ib" id="closeSheet" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <input id="q" placeholder="Gõ mã, vd HBT765" autocomplete="off" autocapitalize="characters" spellcheck="false">
+<div id="home" class="show">
+  <header><h3 class="cond">Tra vị trí NL</h3><span class="small" id="cnt"></span></header>
+  <input id="q" placeholder="Gõ mã, vd HBT765" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" aria-label="Mã vật tư">
   <div id="res"></div>
-  <p class="small" id="info"></p>
-  <div class="row"><button class="btn" id="loadXl">Nạp file Excel mới</button><button class="btn" id="reset">Về dữ liệu gốc</button></div>
+  <p class="msg" id="startMsg"></p>
+  <button id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Tìm bằng camera</button>
+  <details><summary>Dữ liệu vị trí</summary>
+    <p class="small" id="info"></p>
+    <div class="row"><button class="btn" id="loadXl">Nạp file Excel mới</button><button class="btn" id="reset">Về dữ liệu gốc</button></div>
+  </details>
   <input type="file" id="xl" accept=".xlsx,.xlsm,.xls,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
 </div>
 <div id="toast"></div>
@@ -129,6 +126,7 @@ function build(){
   idx=data.map(([c,l])=>({c,l,n:norm(c),x:loose(c)}));
   byLoose=new Map();for(const r of idx){byLoose.set(r.n,r);byLoose.set(r.x,r)}
   $('info').textContent=`${data.length} mã · cập nhật ${dataDate}. Nguồn: sheet “Vị trí NL” (Mã vật tư, Vị trí 1–6).`;
+  $('cnt').textContent=`${data.length} mã`;
   renderList('');
 }
 function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];let mn=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<mn)mn=c[j]}if(mn>max)return max+1;p=c}return p[b.length]}
@@ -152,11 +150,15 @@ const locTxt=r=>r.l.length?r.l.join(' · '):'Chưa có vị trí';
 function renderList(v){
   const x=loose(v);
   let rows=!x?idx.slice(0,60):idx.map(r=>({r,s:r.x.includes(x)?0:(lev(r.x.replace(/^RM\d{4}/,''),x.replace(/^RM\d{4}/,''),2)+1)})).filter(o=>o.s<=2).sort((a,b)=>a.s-b.s).slice(0,40).map(o=>o.r);
-  $('res').innerHTML=rows.length?rows.map(r=>`<div class="it"><span class="c">${esc(r.c)}</span><span class="p cond">${esc(locTxt(r))}</span></div>`).join(''):'<p class="small">Không thấy mã phù hợp.</p>';
+  // khớp đúng (hoặc chỉ còn 1 mã) → hiện thẻ vàng to ở đầu
+  const ex=x&&(rows.length===1?rows[0]:rows.find(r=>r.x===x||r.x.endsWith(x)&&rows.filter(q=>q.x.endsWith(x)).length===1));
+  if(ex)rows=[ex,...rows.filter(r=>r!==ex)];
+  $('res').innerHTML=rows.length?rows.map(r=>`<div class="it${r===ex?' top':''}"><span class="c">${esc(r.c)}</span><span class="p cond">${esc(locTxt(r))}</span></div>`).join(''):'<p class="small">Không thấy mã phù hợp.</p>';
 }
 $('q').addEventListener('input',()=>renderList($('q').value.trim()));
-$('openSheet').onclick=()=>{$('sheet').classList.add('show');paused=true};
-$('closeSheet').onclick=()=>{$('sheet').classList.remove('show');paused=false;$('q').blur()};
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('q').blur()});
+// về màn nhập tay: tắt camera cho đỡ tốn pin
+$('openSheet').onclick=()=>{stopCam();$('home').classList.add('show')};
 $('loadXl').onclick=()=>$('xl').click();
 $('reset').onclick=()=>{try{localStorage.removeItem('vtnl')}catch(e){}data=SEED.d;dataDate=SEED.t;build();toast('Đã về dữ liệu gốc')};
 $('xl').addEventListener('change',async e=>{
@@ -202,17 +204,21 @@ async function startCam(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('startMsg').innerHTML='<span class="err">Trình duyệt không cho mở camera. Hãy mở bằng Safari qua link https.</span>';return}
   try{
     stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}});
-  }catch(e){$('startMsg').innerHTML='<span class="err">Không mở được camera ('+esc(e.name||e)+'). Vào Cài đặt › Safari › Camera › Cho phép.</span>';return}
+  }catch(e){$('startMsg').innerHTML='<span class="err">Không mở được camera ('+esc(e.name||e)+'). Vào Cài đặt › Safari › Camera › Cho phép.</span>';camMode=false;return}
   v.srcObject=stream;track=stream.getVideoTracks()[0];
   try{await v.play()}catch(e){}
-  $('start').style.display='none';
+  $('home').classList.remove('show');paused=false;$('q').blur();
   try{const c=track.getCapabilities&&track.getCapabilities();if(c&&c.torch)$('torch').style.display='grid';if(c&&c.focusMode&&c.focusMode.includes('continuous'))track.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
   status();if(!looping){looping=true;loop()}if(ocrOn)initOCR();
 }
-$('go').onclick=startCam;
+$('go').onclick=()=>{camMode=true;startCam()};
 let torchOn=false;
 $('torch').onclick=async()=>{torchOn=!torchOn;try{await track.applyConstraints({advanced:[{torch:torchOn}]});$('torch').classList.toggle('on',torchOn)}catch(e){torchOn=false;toast('Máy không hỗ trợ bật đèn từ web')}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stream&&stream.getTracks().forEach(t=>t.stop());stream=null}else if($('start').style.display==='none'){startCam()}});
+let camMode=false;
+function stopCam(){camMode=false;paused=true;stream&&stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;
+  for(const[k,o]of live){o.el.remove();o.box.remove();live.delete(k)}
+  if(torchOn){torchOn=false;$('torch').classList.remove('on')}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stream&&stream.getTracks().forEach(t=>t.stop());stream=null}else if(camMode){startCam()}});
 
 /* ---------- mã vạch: chạy nền (worker), không làm giật camera ---------- */
 const bw=new Worker('lib/bc-worker.js');let bwBusy=false,bwPass=0;
