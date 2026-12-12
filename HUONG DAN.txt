@@ -1,0 +1,21 @@
+QUÉT VỊ TRÍ NL – HƯỚNG DẪN ĐĂNG LÊN MẠNG VÀ CÀI VÀO IPHONE
+
+A. Đăng lên GitHub Pages (làm 1 lần trên máy tính)
+1. Vào github.com, tạo tài khoản (miễn phí) và đăng nhập.
+2. Bấm dấu + góc trên phải > New repository. Repository name: vitri-nl. Chọn Public. Bấm Create repository.
+3. Trong trang repo vừa tạo, bấm "uploading an existing file".
+4. Giải nén file zip, mở thư mục, chọn TẤT CẢ file và thư mục bên trong (index.html, data.js, sw.js, lib, lang, các icon...) rồi kéo thả vào trang GitHub. Chờ tải xong, bấm Commit changes.
+5. Vào Settings > Pages. Mục Branch chọn "main", thư mục "/ (root)", bấm Save.
+6. Chờ 1–2 phút, tải lại trang Pages sẽ thấy link dạng: https://TEN-TAI-KHOAN.github.io/vitri-nl/
+
+B. Cài vào iPhone
+1. Mở link trên bằng Safari.
+2. Bấm Chia sẻ > Thêm vào MH chính > Thêm.
+3. Mở app từ icon vàng "Vị trí NL", bấm "Mở camera", cho phép camera.
+   Lần đầu cần có mạng để tải bộ đọc chữ; sau đó dùng được cả khi không có mạng.
+
+C. Cập nhật vị trí khi kho thay đổi
+- Cách 1: trong app bấm "Gõ tìm mã · Dữ liệu" > "Nạp file Excel mới" > chọn file PXRM.xlsm (lưu trên iPhone, chỉ áp dụng cho máy đó).
+- Cách 2 (cho mọi máy): thay file data.js mới trên GitHub (Add file > Upload files > kéo data.js mới > Commit).
+
+Lưu ý: repo Public nghĩa là ai có link cũng mở được app và xem danh sách mã – vị trí.
